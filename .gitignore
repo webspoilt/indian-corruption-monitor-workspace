@@ -47,5 +47,9 @@ test
 prompt
 
 server.log
+build.log
+*.db
+*.db-journal
+
 # Skills directory
 /skills/
