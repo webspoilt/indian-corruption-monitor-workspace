@@ -1,0 +1,49 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Hotspot {
+  id        String   @id @default(cuid())
+  name      String
+  state     String
+  x         Float
+  y         Float
+  riskLevel String   // critical, high, medium
+  cases     Int
+}
+
+model Politician {
+  id             String   @id @default(cuid())
+  name           String
+  position       String
+  party          String
+  state          String
+  avatar         String
+  riskScore      Int
+  officialSalary Int
+  declaredAssets Float
+  pendingCases   Int
+  trend          String   // up, down, stable
+}
+
+model Tender {
+  id              String   @id @default(cuid())
+  agency          String
+  contractValue   Float
+  bidderCount     Int
+  redFlag         String
+  redFlagSeverity String   // critical, high, medium, low
+  date            String
+  location        String
+}
